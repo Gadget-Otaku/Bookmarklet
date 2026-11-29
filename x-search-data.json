@@ -1,10 +1,10 @@
 {
   "format": "x-search-panel-sync",
-  "syncVersion": 1252,
-  "updatedAt": "2026-11-29T05:31:49.485Z",
+  "syncVersion": 1253,
+  "updatedAt": "2026-11-29T05:51:55.483Z",
   "data": {
     "schemaVersion": 1,
-    "syncVersion": 1252,
+    "syncVersion": 1253,
     "profile": {
       "url": "https://x.com/niwakasumaho"
     },
@@ -18,8 +18,8 @@
           "iconUrl": "https://pbs.twimg.com/profile_images/1845386001998372877/1QxUhocd_x96.jpg",
           "iconBase64": "",
           "sessionMeta": {
-            "lastCapturedAt": "2026-11-29T05:31:48.957Z",
-            "lastRefreshedAt": "2026-11-29T05:31:48.957Z",
+            "lastCapturedAt": "2026-11-29T05:51:55.018Z",
+            "lastRefreshedAt": "2026-11-29T05:51:55.018Z",
             "expiresAt": "2028-01-03T01:57:42.025Z"
           }
         },
@@ -458,7 +458,7 @@
     "githubSync": {
       "enabled": true,
       "url": "https://github.com/Gadget-Otaku/Bookmarklet/blob/main/x-search-data.json",
-      "lastSyncedAt": "2026-11-29T05:20:08.350Z",
+      "lastSyncedAt": "2026-11-29T05:31:50.761Z",
       "lastAction": "upload",
       "lastError": ""
     },
