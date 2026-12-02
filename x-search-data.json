@@ -1,10 +1,10 @@
 {
   "format": "x-search-panel-sync",
-  "syncVersion": 1277,
-  "updatedAt": "2026-12-02T15:12:09.883Z",
+  "syncVersion": 1278,
+  "updatedAt": "2026-12-02T15:39:14.251Z",
   "data": {
     "schemaVersion": 1,
-    "syncVersion": 1277,
+    "syncVersion": 1278,
     "profile": {
       "url": "https://x.com/niwakasumaho"
     },
@@ -15,11 +15,11 @@
           "username": "niwakasumaho",
           "displayName": "ガジェオタ",
           "profileUrl": "https://x.com/niwakasumaho",
-          "iconUrl": "",
+          "iconUrl": "https://pbs.twimg.com/profile_images/1845386001998372877/1QxUhocd_x96.jpg",
           "iconBase64": "",
           "sessionMeta": {
-            "lastCapturedAt": "2026-12-02T15:12:09.535Z",
-            "lastRefreshedAt": "2026-12-02T15:12:09.535Z",
+            "lastCapturedAt": "2026-12-02T15:39:13.976Z",
+            "lastRefreshedAt": "2026-12-02T15:39:13.976Z",
             "expiresAt": "2028-01-03T01:57:42.025Z"
           }
         },
@@ -458,7 +458,7 @@
     "githubSync": {
       "enabled": true,
       "url": "https://github.com/Gadget-Otaku/Bookmarklet/blob/main/x-search-data.json",
-      "lastSyncedAt": "2026-12-02T15:12:01.457Z",
+      "lastSyncedAt": "2026-12-02T15:39:07.174Z",
       "lastAction": "checked",
       "lastError": ""
     },
