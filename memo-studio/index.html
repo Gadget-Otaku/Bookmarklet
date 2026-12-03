@@ -1419,7 +1419,7 @@ dialog.dlg.note-designer { width: min(1060px, calc(100vw - 24px)); }
     <button class="save-state" id="save-state" data-state="saved" aria-live="polite" aria-label="保存状態"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 12 12"><path class="ck" pathLength="1" d="m2.6 6.3 2.2 2.2 4.6-4.8"/></svg></span><span class="txt">保存済み</span></button>
     <div class="top-actions">
       <button class="icon-btn" id="btn-new" aria-label="新規メモ" data-tip="新規メモ（Alt+N）"></button>
-      <button class="icon-btn desk-only" id="btn-save" aria-label="保存して履歴に残す" data-tip="保存（Ctrl+S）"></button>
+      <button class="icon-btn" id="btn-save" aria-label="保存して履歴に残す" data-tip="保存（Ctrl+S）"></button>
       <button class="icon-btn" id="btn-find" aria-label="文中を検索" data-tip="検索（Ctrl+F）"></button>
       <span class="top-sep desk-only"></span>
       <button class="icon-btn desk-only" id="btn-focus" aria-label="集中モード" aria-pressed="false" data-tip="集中モード（Ctrl+Shift+Enter）"></button>
@@ -5685,11 +5685,13 @@ const Store = (() => {
       const tx = db.transaction(['docs','folders','kv','revisions'], 'readwrite');
       const done = txDone(tx);
       try {
-        const [docs, folders, saved] = await Promise.all([
+        const [docs, folders, saved, installation] = await Promise.all([
           req(tx.objectStore('docs').getAll()), req(tx.objectStore('folders').getAll()),
-          req(tx.objectStore('kv').get('workspaceReplica'))
+          req(tx.objectStore('kv').get('workspaceReplica')), req(tx.objectStore('kv').get('workspaceWriter'))
         ]);
-        const result = WorkspaceSync.reconcile(docs, folders, saved?.v, remote, actor, tx);
+        const writer = installation?.v || actor;
+        if (!installation) tx.objectStore('kv').put({k:'workspaceWriter',v:writer});
+        const result = WorkspaceSync.reconcile(docs, folders, saved?.v, remote, writer, tx);
         await done;
         return result;
       } catch (error) {
@@ -7414,7 +7416,7 @@ const App = {
     if (st === 'saving') return { short: '保存中…', long: '端末へ保存しています' };
     if (st === 'dirty') return { short: '編集中', long: '未保存の変更があります（まもなく自動保存）' };
     if (mode === 'memory') return { short: 'メモリのみ', long: 'この環境では端末に保存できません。閉じる前に書き出してください。' };
-    return { short: '保存済み', long: mode === 'local' ? 'この端末（localStorage）に保存済み。外部同期はしていません。' : 'この端末（IndexedDB）に保存済み。外部同期はしていません。' };
+    return { short: '保存済み', long: mode === 'local' ? 'この端末（localStorage）に保存済み。' : 'この端末（IndexedDB）に保存済み。' };
   },
   renderSaveState(justSaved) {
     const id = this.activeDocId(); if (!id) return;

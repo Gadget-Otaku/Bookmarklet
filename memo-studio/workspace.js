@@ -101,8 +101,16 @@ const WorkspaceSync = (() => {
     };
     // Exactly one transport transaction per tab. IndexedDB serializes local
     // writers across tabs. ETags and GitHub blob SHAs guard remote writes.
-    queue=queue.then(task,task).catch(e=>{
-      if(/409|412|422/.test(e.message))schedule(350);
+    async function withRetry(){
+      for(let attempt=0; ; attempt++){
+        try {return await task();}
+        catch(error){
+          if(attempt>=2 || !/HTTP (409|412|422)/.test(error.message))throw error;
+          await new Promise(resolve=>setTimeout(resolve,200*(attempt+1)));
+        }
+      }
+    }
+    queue=queue.then(withRetry,withRetry).catch(e=>{
       status('同期待ち · '+e.message);
     });
     return queue;
