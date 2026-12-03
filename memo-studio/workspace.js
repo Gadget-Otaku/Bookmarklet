@@ -11,7 +11,7 @@ const WorkspaceSync = (() => {
   }
   function schedule(delay=220){
     clearTimeout(timer);
-    timer=setTimeout(()=>{if(!document.hidden)run(false);},delay);
+    timer=setTimeout(()=>run(false),delay);
   }
   function reconcile(docs,folders,previous,remote,writer,tx){
     const base=structuredClone(previous||R.empty()),local=new Map();
@@ -135,8 +135,13 @@ const WorkspaceSync = (() => {
   }
   async function manual(){await run(true);Toast.show(label);}
   function init(){
-    Model.on('saved',()=>{if(paired)schedule();});
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden){connect().then(()=>schedule(0));}});
+    for(const name of ['saved','docs','folders']){
+      Model.on(name,()=>{if(paired)schedule();});
+    }
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden){connect().then(()=>schedule(0));return;}
+      if(paired)Model.flushAll().then(()=>run(false)).catch(error=>status('同期待ち · '+error.message));
+    });
     window.addEventListener('online',()=>schedule(0));
     async function poll(){try{if(!document.hidden){await connect();if(paired)await run(false);}}finally{setTimeout(poll,3000);}}
     poll();
