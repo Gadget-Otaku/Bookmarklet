@@ -5860,9 +5860,9 @@ const Model = {
     return s;
   },
   broadcast(msg) {
-    msg.from = TAB_ID;
-    if (this.bc) { try { this.bc.postMessage(msg); return; } catch (e) { /* fallthrough */ } }
-    try { localStorage.setItem('msc-ping', JSON.stringify(Object.assign({ n: Math.random() }, msg))); } catch (e) { /* ignore */ }
+    const outgoing = { ...msg, from: TAB_ID };
+    if (this.bc) { try { this.bc.postMessage(outgoing); return; } catch (e) { /* fallthrough */ } }
+    try { localStorage.setItem('msc-ping', JSON.stringify(Object.assign({ n: Math.random() }, outgoing))); } catch (e) { /* ignore */ }
   },
 
   /* --------------------------------------------------------- docs */
