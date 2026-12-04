@@ -1,10 +1,10 @@
 {
   "format": "x-search-panel-sync",
-  "syncVersion": 1322,
-  "updatedAt": "2026-12-04T09:48:01.862Z",
+  "syncVersion": 1323,
+  "updatedAt": "2026-12-04T11:06:47.208Z",
   "data": {
     "schemaVersion": 1,
-    "syncVersion": 1322,
+    "syncVersion": 1323,
     "profile": {
       "url": "https://x.com/niwakasumaho"
     },
@@ -458,7 +458,7 @@
     "githubSync": {
       "enabled": true,
       "url": "https://github.com/Gadget-Otaku/Bookmarklet/blob/main/x-search-data.json",
-      "lastSyncedAt": "2026-12-04T09:47:58.040Z",
+      "lastSyncedAt": "2026-12-04T11:06:37.833Z",
       "lastAction": "checked",
       "lastError": ""
     },
